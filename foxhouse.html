@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Special Invite</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #ffffff, #ffc0d9);
+    font-family: Arial, sans-serif;
+    overflow: hidden;
+}
+
+.container {
+    text-align: center;
+    max-width: 500px;
+}
+
+h1 {
+    color: #ff4f8b;
+    font-size: 40px;
+    margin-bottom: 10px;
+}
+
+.subtext {
+    font-size: 20px;
+    margin: 8px 0;
+}
+
+.invite-text {
+    font-size: 22px;
+    margin: 15px 0;
+    font-weight: 500;
+}
+
+.movie-line {
+    font-size: 18px;
+    margin-bottom: 25px;
+}
+
+button {
+    padding: 15px 30px;
+    font-size: 18px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    margin: 20px;
+    transition: 0.2s ease;
+}
+
+.yes-btn {
+    background-color: #ff4f8b;
+    color: white;
+}
+
+.no-btn {
+    background-color: white;
+    color: #ff4f8b;
+    border: 2px solid #ff4f8b;
+    position: absolute;
+}
+
+.popcorn {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    font-size: 80px;
+    cursor: pointer;
+    animation: bounce 1.5s infinite;
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,0.3));
+    z-index: 999;
+}
+
+@keyframes bounce {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+/* Popcorn explosion */
+.flying-popcorn {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    animation: fly 1.5s forwards;
+}
+
+@keyframes fly {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-200px) translateX(100px) scale(0.2); opacity:0; }
+}
+
+/* Heart explosion */
+.flying-heart {
+    position: fixed;
+    font-size: 25px;
+    pointer-events: none;
+    animation: heartFly 1.8s forwards;
+}
+
+@keyframes heartFly {
+    0% { transform: translateY(0) scale(1); opacity:1; }
+    100% { transform: translateY(-250px) translateX(-80px) scale(0.1); opacity:0; }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Hi Jude 👋</h1>
+
+    <div class="subtext">Hope hauko busy leo</div>
+
+    <div class="invite-text">
+        If not unaeza kuja tuchill uku?
+    </div>
+
+    <div class="movie-line">
+        Kuna movie flani nawatch tunaeza watch pamoja 🎬
+    </div>
+
+    <button class="yes-btn" onclick="sayYes()">
+        Yes 💖
+    </button>
+
+    <button class="no-btn" id="noBtn">
+        No 😅
+    </button>
+
+    <h2 id="message"></h2>
+
+</div>
+
+<!-- Popcorn Bucket -->
+<div class="popcorn" onclick="burstEffects()">🍿</div>
+
+<script>
+
+const noBtn = document.getElementById("noBtn");
+
+noBtn.addEventListener("mouseover", moveButton);
+noBtn.addEventListener("touchstart", moveButton);
+
+function moveButton() {
+    const x = Math.random() * (window.innerWidth - 120);
+    const y = Math.random() * (window.innerHeight - 60);
+
+    noBtn.style.left = x + "px";
+    noBtn.style.top = y + "px";
+}
+
+function sayYes() {
+    document.getElementById("message").innerText = "Tuonane in a few 🌸";
+    burstEffects();
+}
+
+function burstEffects() {
+    burstPopcorn();
+    burstHearts();
+}
+
+/* Popcorn Explosion */
+function burstPopcorn() {
+
+    for (let i = 0; i < 20; i++) {
+
+        let popcorn = document.createElement("div");
+        popcorn.innerHTML = "🍿";
+        popcorn.classList.add("flying-popcorn");
+
+        popcorn.style.left = (window.innerWidth - 120) + "px";
+        popcorn.style.top = (window.innerHeight - 120) + "px";
+        popcorn.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        document.body.appendChild(popcorn);
+
+        setTimeout(() => {
+            popcorn.remove();
+        }, 1500);
+    }
+}
+
+/* Heart Explosion */
+function burstHearts() {
+
+    for (let i = 0; i < 25; i++) {
+
+        let heart = document.createElement("div");
+        heart.innerHTML = "❤️";
+        heart.classList.add("flying-heart");
+
+        heart.style.left = (window.innerWidth / 2) + "px";
+        heart.style.top = (window.innerHeight / 2) + "px";
+        heart.style.transform = `rotate(${Math.random() * 360}deg)`;
+
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 1800);
+    }
+}
+
+</script>
+
+</body>
+</html>
